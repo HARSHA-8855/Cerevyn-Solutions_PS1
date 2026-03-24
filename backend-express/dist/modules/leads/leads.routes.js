@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.leadsRouter = void 0;
+const express_1 = require("express");
+const leads_controller_1 = require("./leads.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+exports.leadsRouter = (0, express_1.Router)();
+exports.leadsRouter.post("/", (0, auth_middleware_1.requireRole)("admin", "operator"), leads_controller_1.leadsController.create);
+exports.leadsRouter.get("/", (0, auth_middleware_1.requireRole)("admin", "operator", "viewer"), leads_controller_1.leadsController.list);
+exports.leadsRouter.get("/:id", (0, auth_middleware_1.requireRole)("admin", "operator", "viewer"), leads_controller_1.leadsController.getById);
+exports.leadsRouter.patch("/:id/status", (0, auth_middleware_1.requireRole)("admin", "operator"), leads_controller_1.leadsController.updateStatus);

@@ -1,0 +1,16 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.workflowRouter = void 0;
+const express_1 = require("express");
+const workflow_controller_1 = require("./workflow.controller");
+const auth_middleware_1 = require("../../middlewares/auth.middleware");
+exports.workflowRouter = (0, express_1.Router)();
+exports.workflowRouter.post("/", (0, auth_middleware_1.requireRole)("admin", "operator"), workflow_controller_1.workflowController.create);
+exports.workflowRouter.get("/", (0, auth_middleware_1.requireRole)("admin", "operator", "viewer"), workflow_controller_1.workflowController.list);
+exports.workflowRouter.post("/:workflowId/publish", (0, auth_middleware_1.requireRole)("admin"), workflow_controller_1.workflowController.publish);
+exports.workflowRouter.post("/:workflowId/version", (0, auth_middleware_1.requireRole)("admin", "operator"), workflow_controller_1.workflowController.createVersion);
+exports.workflowRouter.get("/events", (0, auth_middleware_1.requireRole)("admin", "operator", "viewer"), workflow_controller_1.workflowController.listEvents);
+exports.workflowRouter.post("/events/:eventId/requeue", (0, auth_middleware_1.requireRole)("admin", "operator"), workflow_controller_1.workflowController.requeueDeadLetter);
+exports.workflowRouter.get("/executions", (0, auth_middleware_1.requireRole)("admin", "operator", "viewer"), workflow_controller_1.workflowController.listExecutions);
+exports.workflowRouter.get("/executions/:executionId", (0, auth_middleware_1.requireRole)("admin", "operator", "viewer"), workflow_controller_1.workflowController.getExecutionById);
+exports.workflowRouter.get("/executions/lead/:leadId", (0, auth_middleware_1.requireRole)("admin", "operator", "viewer"), workflow_controller_1.workflowController.listExecutionsByLeadId);

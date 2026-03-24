@@ -1,0 +1,47 @@
+{
+  "id": "leads-onboarding",
+  "name": "Leads Onboarding",
+  "version": "1.0",
+  "entryStepId": "update_crm_contacted",
+  "steps": [
+    {
+      "id": "update_crm_contacted",
+      "type": "updateCrm",
+      "whenExpression": "true",
+      "params": {
+        "crmField": "status",
+        "crmValue": "Contacted"
+      }
+    },
+    {
+      "id": "send_email_high_interest",
+      "type": "sendEmail",
+      "whenExpression": "lead.interestLevel >= 7",
+      "params": {
+        "to": "{lead.phone}",
+        "subject": "Thanks for reaching out, {lead.name}",
+        "body": "Hi {lead.name},\\n\\nWe noticed your high interest (level {lead.interestLevel}). We'll contact you shortly."
+      }
+    },
+    {
+      "id": "send_sms_low_interest",
+      "type": "sendSms",
+      "whenExpression": "lead.interestLevel < 7",
+      "params": {
+        "to": "{lead.phone}",
+        "body": "Hi {lead.name}! Thanks for your interest. We'll follow up soon."
+      }
+    },
+    {
+      "id": "send_followup_on_qualified",
+      "type": "sendEmail",
+      "whenExpression": "event.type == 'status_changed' && event.payload.toStatus == 'Qualified'",
+      "params": {
+        "to": "{lead.phone}",
+        "subject": "Qualified lead follow-up: {lead.name}",
+        "body": "Hi {lead.name},\\n\\nYour status changed to Qualified. Next steps are being arranged."
+      }
+    }
+  ]
+}
+

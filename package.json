@@ -1,0 +1,16 @@
+{
+  "name": "intelligent-workflow-automation",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build": "npm -ws run build",
+    "dev": "npm -ws run dev"
+  },
+  "dependencies": {
+    "axios": "^1.13.6"
+  }
+}
